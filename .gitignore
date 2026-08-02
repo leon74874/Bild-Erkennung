@@ -1,0 +1,30 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# --- Backend-Laufzeitdaten & generierte/persönliche Datensatz-Daten ---
+backend/logs/
+backend/data/images/
+backend/data/locations.json
+backend/data/faiss_index/*.index
+backend/data/faiss_index/*.npy
+
+# --- Node / Frontend ---
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# --- Umgebungsvariablen (enthalten ggf. Secrets) ---
+.env
+backend/.env
+frontend/.env
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+*.log

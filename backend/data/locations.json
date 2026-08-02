@@ -1,0 +1,134 @@
+[
+  {
+    "filename": "demo_000_paris.jpg",
+    "storage_path": "demo_000_paris.jpg",
+    "latitude": 48.8584,
+    "longitude": 2.2945,
+    "location_name": "Eiffelturm",
+    "city": "Paris",
+    "country": "Frankreich",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_001_berlin.jpg",
+    "storage_path": "demo_001_berlin.jpg",
+    "latitude": 52.5163,
+    "longitude": 13.3777,
+    "location_name": "Brandenburger Tor",
+    "city": "Berlin",
+    "country": "Deutschland",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_002_rom.jpg",
+    "storage_path": "demo_002_rom.jpg",
+    "latitude": 41.8902,
+    "longitude": 12.4922,
+    "location_name": "Kolosseum",
+    "city": "Rom",
+    "country": "Italien",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_003_new_york.jpg",
+    "storage_path": "demo_003_new_york.jpg",
+    "latitude": 40.6892,
+    "longitude": -74.0445,
+    "location_name": "Freiheitsstatue",
+    "city": "New York",
+    "country": "USA",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_004_london.jpg",
+    "storage_path": "demo_004_london.jpg",
+    "latitude": 51.5007,
+    "longitude": -0.1246,
+    "location_name": "Big Ben",
+    "city": "London",
+    "country": "Vereinigtes Königreich",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_005_san_francisco.jpg",
+    "storage_path": "demo_005_san_francisco.jpg",
+    "latitude": 37.8199,
+    "longitude": -122.4783,
+    "location_name": "Golden Gate Bridge",
+    "city": "San Francisco",
+    "country": "USA",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_006_sydney.jpg",
+    "storage_path": "demo_006_sydney.jpg",
+    "latitude": -33.8568,
+    "longitude": 151.2153,
+    "location_name": "Sydney Opera House",
+    "city": "Sydney",
+    "country": "Australien",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_007_rio_de_janeiro.jpg",
+    "storage_path": "demo_007_rio_de_janeiro.jpg",
+    "latitude": -22.9519,
+    "longitude": -43.2105,
+    "location_name": "Christusstatue",
+    "city": "Rio de Janeiro",
+    "country": "Brasilien",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_008_münchen.jpg",
+    "storage_path": "demo_008_münchen.jpg",
+    "latitude": 48.1374,
+    "longitude": 11.5755,
+    "location_name": "Marienplatz",
+    "city": "München",
+    "country": "Deutschland",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_009_schwangau.jpg",
+    "storage_path": "demo_009_schwangau.jpg",
+    "latitude": 47.5576,
+    "longitude": 10.7498,
+    "location_name": "Schloss Neuschwanstein",
+    "city": "Schwangau",
+    "country": "Deutschland",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_010_moskau.jpg",
+    "storage_path": "demo_010_moskau.jpg",
+    "latitude": 55.7539,
+    "longitude": 37.6208,
+    "location_name": "Roter Platz",
+    "city": "Moskau",
+    "country": "Russland",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  },
+  {
+    "filename": "demo_011_dubai.jpg",
+    "storage_path": "demo_011_dubai.jpg",
+    "latitude": 25.1972,
+    "longitude": 55.2744,
+    "location_name": "Burj Khalifa",
+    "city": "Dubai",
+    "country": "Vereinigte Arabische Emirate",
+    "source": "synthetic-demo-generator",
+    "license": "Von GeoTrace generiert (technischer Platzhalter, keine reale Aufnahme)"
+  }
+]

@@ -1,0 +1,90 @@
+# =============================================================================
+# GeoTrace - Docker Compose Orchestrierung (Phase 1)
+# =============================================================================
+# Startet die komplette Anwendung mit einem einzigen Befehl:
+#
+#   docker compose up --build
+#
+# Danach erreichbar unter:
+#   Frontend: http://localhost:5173
+#   Backend-API: http://localhost:8000
+#   API-Dokumentation (Swagger): http://localhost:8000/docs
+#
+# Siehe docs/Installation.md für eine vollständige Schritt-für-Schritt-
+# Anleitung inklusive Voraussetzungen (Docker installieren etc.).
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL + PostGIS: relationale Metadaten der Referenzbilder
+  # ---------------------------------------------------------------------------
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: geotrace-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-geotrace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-geotrace}
+      POSTGRES_DB: ${POSTGRES_DB:-geotrace}
+    ports:
+      - "5432:5432"
+    volumes:
+      - geotrace_db_data:/var/lib/postgresql/data
+      # init.sql wird beim ALLERERSTEN Start automatisch ausgeführt
+      # (Postgres führt Skripte in diesem Verzeichnis nur bei leerem
+      # Datenverzeichnis aus - siehe docs/Troubleshooting.md).
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-geotrace} -d ${POSTGRES_DB:-geotrace}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # Backend: FastAPI + DINOv2-Embedding + FAISS-Vektorsuche
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: geotrace-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-geotrace}:${POSTGRES_PASSWORD:-geotrace}@db:5432/${POSTGRES_DB:-geotrace}
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-facebook/dinov2-base}
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      VECTOR_BACKEND: ${VECTOR_BACKEND:-auto}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:5173"]}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persistiert Referenzbilder + Vektorindex über Container-Neustarts hinweg
+      - ./backend/data:/app/data
+      - geotrace_logs:/app/logs
+
+  # ---------------------------------------------------------------------------
+  # Frontend: React/TypeScript, per nginx ausgeliefert
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # WICHTIG: Dies ist eine Build-Zeit-Variable (siehe frontend/Dockerfile).
+        # Änderungen erfordern "docker compose up --build".
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    container_name: geotrace-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  geotrace_db_data:
+  geotrace_data:
+  geotrace_logs:
